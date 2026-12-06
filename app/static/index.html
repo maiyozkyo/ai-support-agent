@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor &amp; Pine support inbox (demo)</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="banner">Demo project for a fictional business. Offline scripted model, fictional data.</div>
+<header class="top">
+  <button id="back" class="icon-btn" aria-label="Back to inbox" hidden>&larr;</button>
+  <h1>Harbor &amp; Pine <span>support inbox</span></h1>
+  <button id="new-btn" class="primary">New message</button>
+</header>
+<main id="layout" class="layout">
+  <aside class="inbox" aria-label="Inbox">
+    <div class="filters" role="tablist">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="pending_approval" data-testid="filter-pending">Needs approval</button>
+      <button class="chip" data-filter="escalated">Escalated</button>
+    </div>
+    <ul id="list" class="list" data-testid="inbox-list"></ul>
+  </aside>
+  <section class="detail" id="detail" aria-live="polite">
+    <p class="empty">Select a conversation.</p>
+  </section>
+</main>
+<dialog id="compose">
+  <form method="dialog" id="compose-form">
+    <h2>Simulate an incoming message</h2>
+    <div class="samples">
+      <button type="button" class="chip" data-sample="status">Where is my order</button>
+      <button type="button" class="chip" data-sample="return">Return request</button>
+      <button type="button" class="chip" data-sample="policy">Policy question</button>
+      <button type="button" class="chip" data-sample="inject">Injection attempt</button>
+    </div>
+    <label>From <input name="email" type="email" required value="maya.chen@example.com"></label>
+    <label>Subject <input name="subject" value="Where is my order?"></label>
+    <label>Message <textarea name="body" rows="5" required></textarea></label>
+    <div class="row"><button type="button" id="cancel" class="ghost">Cancel</button><button type="submit" class="primary" id="send">Send to agent</button></div>
+  </form>
+</dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>
